@@ -1,5 +1,8 @@
 # 结果文件说明
 
+> 公开仓库不包含 `test_predictions.npz`（约 235 MB）和 `../checkpoints/last_model.pt`
+> （约 55 MB）；它们可由 `evaluate.py` / `train.py` 重建。原因见根目录 `NOTICE.md`。
+
 | 文件 | 内容 |
 |---|---|
 | `parameter_report.json` | 训练前参数量核算：模块/逐层明细、目标偏差、state_dict 大小 |

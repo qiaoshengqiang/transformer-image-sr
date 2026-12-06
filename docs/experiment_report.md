@@ -98,6 +98,22 @@ SSIM **0.7509**，双三次基线为 22.732 dB / 0.7377；模型提升 **+0.195 
 
 数据样例见 `results/figures/data_pairs.png`。
 
+### 2.5 仓库分发说明
+
+公开仓库**不包含**完整数据和大体积中间文件，原因和重建方式如下：
+
+| 文件 | 大小 | 原因 | 重建 |
+|---|---:|---|---|
+| `data/raw/tiny-imagenet/` | ~161 MB | 原始 ImageNet 派生数据，许可为研究/教育用途 | `python download_data.py` |
+| `data/paired_tinyimagenet_32to64.npz` | ~1.7 GB | 体积大，可由固定流程重建 | `python generate_data.py` |
+| `results/test_predictions.npz` | ~235 MB | 10k 测试图预测缓存，可重建 | `python evaluate.py` |
+| `checkpoints/last_model.pt` | ~55 MB | 含优化器状态的可续训 checkpoint | `python train.py` |
+
+仓库保留代码、数据索引、指标 JSON/CSV、训练日志、18.4 MB 最佳模型、结果图，
+以及 `examples/` 下 6 组小体积 LR/双三次/Transformer/GT 对照图。
+示例图片只用于研究/展示，版权归原权利人，不授权商业使用；详见根目录
+`NOTICE.md`。
+
 ## 3. Patch 处理
 
 ### 3.1 定义

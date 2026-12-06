@@ -59,6 +59,43 @@
 完整指标、逐类结果、失败案例和推理说明见
 [`docs/experiment_report.md`](docs/experiment_report.md)。
 
+## 示例图片与恢复效果对照
+
+仓库保留 6 组小体积示例，覆盖“模型明显胜出 / 典型小幅提升 / 最好 / 最差 / 基线胜出”：
+
+![示例对照](examples/comparison_grid.png)
+
+| 案例 | 类别 | 模型 PSNR | 双三次 | Δ |
+|---|---|---:|---:|---:|
+| 模型胜出 | goldfish | 27.26 | 23.30 | **+3.96** |
+| 模型胜出 | mushroom | 24.91 | 21.55 | **+3.35** |
+| 典型 | ox | 22.83 | 22.46 | +0.38 |
+| 最好（绝对） | centipede | **41.85** | 42.29 | −0.45 |
+| 最差（纹理） | brain coral | 13.51 | 13.31 | +0.20 |
+| 基线胜出 | jellyfish | 28.77 | **43.23** | −14.46 |
+
+每组的 LR / 最近邻 / 双三次 / Transformer / GT 单图与说明在
+[`examples/`](examples/README.md)。更多 8 行对比图在 `results/figures/`。
+
+## 仓库内容与数据说明
+
+为了不超过 GitHub 单文件 100 MB 限制，并尊重 Tiny ImageNet/ImageNet 的研究用途许可，
+以下文件**有意未上传**（可完全重建）：
+
+| 未上传 | 大小 | 重建方式 |
+|---|---:|---|
+| `data/raw/tiny-imagenet/` | ~161 MB | `python download_data.py` |
+| `data/paired_tinyimagenet_32to64.npz` | ~1.7 GB | `python generate_data.py` |
+| `results/test_predictions.npz` | ~235 MB | `python evaluate.py` |
+| `checkpoints/last_model.pt` | ~55 MB | `python train.py` |
+
+仓库中保留：全部源码/配置/测试、18.4 MB 的 `best_model.pt`、指标 JSON/CSV、
+训练日志、模型卡、结果图、6 组示例对照图。完整说明和许可注意事项见
+[`NOTICE.md`](NOTICE.md)。
+
+> 示例图片来自 Tiny ImageNet（ImageNet 派生），仅用于研究与效果展示；
+> 版权归原权利人，不授权商业使用，权利人要求时可删除。
+
 ## 快速开始
 
 本机使用 `../.venv313/bin/python`（Python 3.13 + PyTorch 2.14.1 + NumPy 2.5.5）。
@@ -220,6 +257,7 @@ $PY infer.py --demo --demo-index 7 --save-intermediates
 ```text
 transformer-image-sr/
 ├── README.md
+├── NOTICE.md               # 数据/示例/权重的许可与分发说明
 ├── config.json
 ├── requirements.txt
 ├── run_all.sh
@@ -233,8 +271,9 @@ transformer-image-sr/
 ├── evaluate.py             # 测试指标、逐类分析、可视化、模型卡
 ├── infer.py                # 独立推理
 ├── tests/test_patches.py   # patch 与一次性前向测试
-├── data/                   # 配对 npz、数据索引、类别名
-├── checkpoints/            # best_model.pt / last_model.pt
+├── examples/               # 6 组小体积 LR/双三次/模型/GT 对照
+├── data/                   # 数据索引、类别名（大 npz 未上传）
+├── checkpoints/            # best_model.pt（last_model.pt 未上传）
 ├── results/                # 日志、指标、图、样例、模型卡
 └── docs/                   # 实验报告与实验日志
 ```
