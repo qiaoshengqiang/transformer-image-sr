@@ -1,0 +1,217 @@
+[train] device=mps  seed=0  torch=2.14.1
+[train] train=(90000, 3072) val=(10000, 3072) loaded in 0.4s
+[train] parameters=4,817,344
+[train] torch.compile enabled
+[train] epochs=20 batch=128 steps/epoch=703 loss=mse lr=0.0001 wd=0.01
+  epoch 01 step  100/703 loss=0.040587 lr=5.00e-05
+  epoch 01 step  200/703 loss=0.030026 lr=5.00e-05
+  epoch 01 step  300/703 loss=0.024903 lr=5.00e-05
+  epoch 01 step  400/703 loss=0.021702 lr=5.00e-05
+  epoch 01 step  500/703 loss=0.019528 lr=5.00e-05
+  epoch 01 step  600/703 loss=0.017910 lr=5.00e-05
+  epoch 01 step  700/703 loss=0.016660 lr=5.00e-05
+  epoch 01 step  703/703 loss=0.016627 lr=5.00e-05
+[train] new best epoch 1: val=0.009127 PSNR=20.397 dB -> best_model.pt
+[epoch 01/20] train=0.016627 val=0.009127 valPSNR=20.397dB lr=5.00e-05 time=5m 6.9s (294 img/s) cpu=16% mps=1.24GB
+  epoch 02 step  100/703 loss=0.013398 lr=1.00e-04
+  epoch 02 step  200/703 loss=0.010997 lr=1.00e-04
+  epoch 02 step  300/703 loss=0.010060 lr=1.00e-04
+  epoch 02 step  400/703 loss=0.009548 lr=1.00e-04
+  epoch 02 step  500/703 loss=0.009189 lr=1.00e-04
+  epoch 02 step  600/703 loss=0.008955 lr=1.00e-04
+  epoch 02 step  700/703 loss=0.008762 lr=1.00e-04
+  epoch 02 step  703/703 loss=0.008758 lr=1.00e-04
+[train] new best epoch 2: val=0.007644 PSNR=21.167 dB -> best_model.pt
+[epoch 02/20] train=0.008758 val=0.007644 valPSNR=21.167dB lr=1.00e-04 time=5m 6.9s (294 img/s) cpu=16% mps=2.31GB
+  epoch 03 step  100/703 loss=0.007537 lr=9.92e-05
+  epoch 03 step  200/703 loss=0.007527 lr=9.92e-05
+  epoch 03 step  300/703 loss=0.007524 lr=9.92e-05
+  epoch 03 step  400/703 loss=0.007494 lr=9.92e-05
+  epoch 03 step  500/703 loss=0.007466 lr=9.92e-05
+  epoch 03 step  600/703 loss=0.007454 lr=9.92e-05
+  epoch 03 step  700/703 loss=0.007439 lr=9.92e-05
+  epoch 03 step  703/703 loss=0.007435 lr=9.92e-05
+[train] new best epoch 3: val=0.007316 PSNR=21.357 dB -> best_model.pt
+[epoch 03/20] train=0.007435 val=0.007316 valPSNR=21.357dB lr=9.92e-05 time=5m 20.9s (281 img/s) cpu=14% mps=2.31GB
+  epoch 04 step  100/703 loss=0.007379 lr=9.70e-05
+  epoch 04 step  200/703 loss=0.007326 lr=9.70e-05
+  epoch 04 step  300/703 loss=0.007272 lr=9.70e-05
+  epoch 04 step  400/703 loss=0.007261 lr=9.70e-05
+  epoch 04 step  500/703 loss=0.007254 lr=9.70e-05
+  epoch 04 step  600/703 loss=0.007246 lr=9.70e-05
+  epoch 04 step  700/703 loss=0.007232 lr=9.70e-05
+  epoch 04 step  703/703 loss=0.007231 lr=9.70e-05
+[train] new best epoch 4: val=0.007156 PSNR=21.453 dB -> best_model.pt
+[epoch 04/20] train=0.007231 val=0.007156 valPSNR=21.453dB lr=9.70e-05 time=5m 2.1s (299 img/s) cpu=16% mps=2.31GB
+  epoch 05 step  100/703 loss=0.007146 lr=9.34e-05
+/opt/homebrew/Cellar/python@3.13/3.13.15/Frameworks/Python.framework/Versions/3.13/lib/python3.13/multiprocessing/resource_tracker.py:479: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/mp-j4q1hphk'}
+  warnings.warn(
+[train] process nice level set to 15 (lower CPU priority)
+[train] device=mps  seed=0  torch=2.14.1
+[train] train=(90000, 3072) val=(10000, 3072) loaded in 0.5s
+[train] parameters=4,817,344
+[train] resumed at epoch 5, best val=0.007156
+[train] torch.compile enabled
+[train] epochs=20 batch=128 steps/epoch=703 loss=mse lr=0.0001 wd=0.01
+  epoch 05 step  100/703 loss=0.007148 lr=9.34e-05
+  epoch 05 step  200/703 loss=0.007150 lr=9.34e-05
+  epoch 05 step  300/703 loss=0.007149 lr=9.34e-05
+  epoch 05 step  400/703 loss=0.007131 lr=9.34e-05
+  epoch 05 step  500/703 loss=0.007133 lr=9.34e-05
+  epoch 05 step  600/703 loss=0.007126 lr=9.34e-05
+  epoch 05 step  700/703 loss=0.007113 lr=9.34e-05
+  epoch 05 step  703/703 loss=0.007112 lr=9.34e-05
+[train] new best epoch 5: val=0.007085 PSNR=21.497 dB -> best_model.pt
+[epoch 05/20] train=0.007112 val=0.007085 valPSNR=21.497dB lr=9.34e-05 time=8m 45.4s (172 img/s) cpu=14% mps=1.25GB
+  epoch 06 step  100/703 loss=0.007044 lr=8.84e-05
+  epoch 06 step  200/703 loss=0.007041 lr=8.84e-05
+  epoch 06 step  300/703 loss=0.007034 lr=8.84e-05
+  epoch 06 step  400/703 loss=0.007048 lr=8.84e-05
+  epoch 06 step  500/703 loss=0.007031 lr=8.84e-05
+  epoch 06 step  600/703 loss=0.007044 lr=8.84e-05
+  epoch 06 step  700/703 loss=0.007038 lr=8.84e-05
+  epoch 06 step  703/703 loss=0.007038 lr=8.84e-05
+[train] new best epoch 6: val=0.007027 PSNR=21.532 dB -> best_model.pt
+[epoch 06/20] train=0.007038 val=0.007027 valPSNR=21.532dB lr=8.84e-05 time=8m 38.4s (174 img/s) cpu=15% mps=2.33GB
+  epoch 07 step  100/703 loss=0.006952 lr=8.23e-05
+  epoch 07 step  200/703 loss=0.006965 lr=8.23e-05
+  epoch 07 step  300/703 loss=0.007000 lr=8.23e-05
+  epoch 07 step  400/703 loss=0.006989 lr=8.23e-05
+  epoch 07 step  500/703 loss=0.006981 lr=8.23e-05
+  epoch 07 step  600/703 loss=0.006982 lr=8.23e-05
+  epoch 07 step  700/703 loss=0.006983 lr=8.23e-05
+  epoch 07 step  703/703 loss=0.006980 lr=8.23e-05
+[train] new best epoch 7: val=0.006974 PSNR=21.565 dB -> best_model.pt
+[epoch 07/20] train=0.006980 val=0.006974 valPSNR=21.565dB lr=8.23e-05 time=8m 38.3s (174 img/s) cpu=15% mps=2.33GB
+  epoch 08 step  100/703 loss=0.006960 lr=7.52e-05
+  epoch 08 step  200/703 loss=0.006967 lr=7.52e-05
+  epoch 08 step  300/703 loss=0.006934 lr=7.52e-05
+  epoch 08 step  400/703 loss=0.006931 lr=7.52e-05
+  epoch 08 step  500/703 loss=0.006935 lr=7.52e-05
+  epoch 08 step  600/703 loss=0.006936 lr=7.52e-05
+  epoch 08 step  700/703 loss=0.006926 lr=7.52e-05
+  epoch 08 step  703/703 loss=0.006926 lr=7.52e-05
+[train] new best epoch 8: val=0.006923 PSNR=21.597 dB -> best_model.pt
+[epoch 08/20] train=0.006926 val=0.006923 valPSNR=21.597dB lr=7.52e-05 time=8m 38.3s (174 img/s) cpu=15% mps=2.33GB
+  epoch 09 step  100/703 loss=0.006894 lr=6.74e-05
+  epoch 09 step  200/703 loss=0.006936 lr=6.74e-05
+  epoch 09 step  300/703 loss=0.006907 lr=6.74e-05
+  epoch 09 step  400/703 loss=0.006895 lr=6.74e-05
+  epoch 09 step  500/703 loss=0.006895 lr=6.74e-05
+  epoch 09 step  600/703 loss=0.006893 lr=6.74e-05
+  epoch 09 step  700/703 loss=0.006881 lr=6.74e-05
+  epoch 09 step  703/703 loss=0.006881 lr=6.74e-05
+[train] new best epoch 9: val=0.006871 PSNR=21.630 dB -> best_model.pt
+[epoch 09/20] train=0.006881 val=0.006871 valPSNR=21.630dB lr=6.74e-05 time=8m 38.1s (174 img/s) cpu=15% mps=2.33GB
+  epoch 10 step  100/703 loss=0.006891 lr=5.91e-05
+  epoch 10 step  200/703 loss=0.006863 lr=5.91e-05
+  epoch 10 step  300/703 loss=0.006857 lr=5.91e-05
+  epoch 10 step  400/703 loss=0.006855 lr=5.91e-05
+  epoch 10 step  500/703 loss=0.006855 lr=5.91e-05
+  epoch 10 step  600/703 loss=0.006844 lr=5.91e-05
+  epoch 10 step  700/703 loss=0.006833 lr=5.91e-05
+  epoch 10 step  703/703 loss=0.006831 lr=5.91e-05
+[train] new best epoch 10: val=0.006826 PSNR=21.658 dB -> best_model.pt
+[epoch 10/20] train=0.006831 val=0.006826 valPSNR=21.658dB lr=5.91e-05 time=8m 38.2s (174 img/s) cpu=15% mps=2.33GB
+  epoch 11 step  100/703 loss=0.006827 lr=5.05e-05
+  epoch 11 step  200/703 loss=0.006793 lr=5.05e-05
+  epoch 11 step  300/703 loss=0.006815 lr=5.05e-05
+  epoch 11 step  400/703 loss=0.006819 lr=5.05e-05
+  epoch 11 step  500/703 loss=0.006821 lr=5.05e-05
+  epoch 11 step  600/703 loss=0.006811 lr=5.05e-05
+  epoch 11 step  700/703 loss=0.006792 lr=5.05e-05
+  epoch 11 step  703/703 loss=0.006793 lr=5.05e-05
+[train] new best epoch 11: val=0.006791 PSNR=21.680 dB -> best_model.pt
+[epoch 11/20] train=0.006793 val=0.006791 valPSNR=21.680dB lr=5.05e-05 time=8m 39.2s (174 img/s) cpu=15% mps=2.33GB
+  epoch 12 step  100/703 loss=0.006779 lr=4.19e-05
+  epoch 12 step  200/703 loss=0.006769 lr=4.19e-05
+  epoch 12 step  300/703 loss=0.006767 lr=4.19e-05
+  epoch 12 step  400/703 loss=0.006765 lr=4.19e-05
+  epoch 12 step  500/703 loss=0.006766 lr=4.19e-05
+  epoch 12 step  600/703 loss=0.006765 lr=4.19e-05
+  epoch 12 step  700/703 loss=0.006757 lr=4.19e-05
+  epoch 12 step  703/703 loss=0.006756 lr=4.19e-05
+[train] new best epoch 12: val=0.006758 PSNR=21.702 dB -> best_model.pt
+[epoch 12/20] train=0.006756 val=0.006758 valPSNR=21.702dB lr=4.19e-05 time=8m 39.2s (174 img/s) cpu=15% mps=2.33GB
+  epoch 13 step  100/703 loss=0.006720 lr=3.36e-05
+  epoch 13 step  200/703 loss=0.006727 lr=3.36e-05
+  epoch 13 step  300/703 loss=0.006731 lr=3.36e-05
+  epoch 13 step  400/703 loss=0.006711 lr=3.36e-05
+  epoch 13 step  500/703 loss=0.006733 lr=3.36e-05
+  epoch 13 step  600/703 loss=0.006725 lr=3.36e-05
+  epoch 13 step  700/703 loss=0.006723 lr=3.36e-05
+  epoch 13 step  703/703 loss=0.006723 lr=3.36e-05
+[train] new best epoch 13: val=0.006724 PSNR=21.724 dB -> best_model.pt
+[epoch 13/20] train=0.006723 val=0.006724 valPSNR=21.724dB lr=3.36e-05 time=8m 38.1s (174 img/s) cpu=15% mps=2.33GB
+  epoch 14 step  100/703 loss=0.006716 lr=2.58e-05
+  epoch 14 step  200/703 loss=0.006690 lr=2.58e-05
+  epoch 14 step  300/703 loss=0.006686 lr=2.58e-05
+  epoch 14 step  400/703 loss=0.006691 lr=2.58e-05
+  epoch 14 step  500/703 loss=0.006704 lr=2.58e-05
+  epoch 14 step  600/703 loss=0.006698 lr=2.58e-05
+  epoch 14 step  700/703 loss=0.006695 lr=2.58e-05
+  epoch 14 step  703/703 loss=0.006694 lr=2.58e-05
+[train] new best epoch 14: val=0.006701 PSNR=21.739 dB -> best_model.pt
+[epoch 14/20] train=0.006694 val=0.006701 valPSNR=21.739dB lr=2.58e-05 time=8m 38.0s (174 img/s) cpu=15% mps=2.33GB
+  epoch 15 step  100/703 loss=0.006681 lr=1.87e-05
+  epoch 15 step  200/703 loss=0.006676 lr=1.87e-05
+  epoch 15 step  300/703 loss=0.006703 lr=1.87e-05
+  epoch 15 step  400/703 loss=0.006682 lr=1.87e-05
+  epoch 15 step  500/703 loss=0.006682 lr=1.87e-05
+  epoch 15 step  600/703 loss=0.006667 lr=1.87e-05
+  epoch 15 step  700/703 loss=0.006671 lr=1.87e-05
+  epoch 15 step  703/703 loss=0.006672 lr=1.87e-05
+[train] new best epoch 15: val=0.006677 PSNR=21.754 dB -> best_model.pt
+[epoch 15/20] train=0.006672 val=0.006677 valPSNR=21.754dB lr=1.87e-05 time=8m 27.0s (178 img/s) cpu=15% mps=2.33GB
+  epoch 16 step  100/703 loss=0.006614 lr=1.26e-05
+  epoch 16 step  200/703 loss=0.006620 lr=1.26e-05
+  epoch 16 step  300/703 loss=0.006648 lr=1.26e-05
+  epoch 16 step  400/703 loss=0.006645 lr=1.26e-05
+  epoch 16 step  500/703 loss=0.006656 lr=1.26e-05
+  epoch 16 step  600/703 loss=0.006657 lr=1.26e-05
+  epoch 16 step  700/703 loss=0.006656 lr=1.26e-05
+  epoch 16 step  703/703 loss=0.006654 lr=1.26e-05
+[train] new best epoch 16: val=0.006663 PSNR=21.763 dB -> best_model.pt
+[epoch 16/20] train=0.006654 val=0.006663 valPSNR=21.763dB lr=1.26e-05 time=8m 25.2s (179 img/s) cpu=16% mps=2.33GB
+  epoch 17 step  100/703 loss=0.006688 lr=7.63e-06
+  epoch 17 step  200/703 loss=0.006638 lr=7.63e-06
+  epoch 17 step  300/703 loss=0.006639 lr=7.63e-06
+  epoch 17 step  400/703 loss=0.006637 lr=7.63e-06
+  epoch 17 step  500/703 loss=0.006637 lr=7.63e-06
+  epoch 17 step  600/703 loss=0.006631 lr=7.63e-06
+  epoch 17 step  700/703 loss=0.006640 lr=7.63e-06
+  epoch 17 step  703/703 loss=0.006641 lr=7.63e-06
+[train] new best epoch 17: val=0.006652 PSNR=21.770 dB -> best_model.pt
+[epoch 17/20] train=0.006641 val=0.006652 valPSNR=21.770dB lr=7.63e-06 time=8m 26.5s (178 img/s) cpu=16% mps=2.33GB
+  epoch 18 step  100/703 loss=0.006637 lr=3.99e-06
+  epoch 18 step  200/703 loss=0.006629 lr=3.99e-06
+  epoch 18 step  300/703 loss=0.006632 lr=3.99e-06
+  epoch 18 step  400/703 loss=0.006625 lr=3.99e-06
+  epoch 18 step  500/703 loss=0.006627 lr=3.99e-06
+  epoch 18 step  600/703 loss=0.006632 lr=3.99e-06
+  epoch 18 step  700/703 loss=0.006632 lr=3.99e-06
+  epoch 18 step  703/703 loss=0.006633 lr=3.99e-06
+[train] new best epoch 18: val=0.006645 PSNR=21.775 dB -> best_model.pt
+[epoch 18/20] train=0.006633 val=0.006645 valPSNR=21.775dB lr=3.99e-06 time=8m 27.0s (178 img/s) cpu=16% mps=2.33GB
+  epoch 19 step  100/703 loss=0.006581 lr=1.75e-06
+  epoch 19 step  200/703 loss=0.006609 lr=1.75e-06
+  epoch 19 step  300/703 loss=0.006612 lr=1.75e-06
+  epoch 19 step  400/703 loss=0.006634 lr=1.75e-06
+  epoch 19 step  500/703 loss=0.006626 lr=1.75e-06
+  epoch 19 step  600/703 loss=0.006633 lr=1.75e-06
+  epoch 19 step  700/703 loss=0.006629 lr=1.75e-06
+  epoch 19 step  703/703 loss=0.006628 lr=1.75e-06
+[train] new best epoch 19: val=0.006642 PSNR=21.777 dB -> best_model.pt
+[epoch 19/20] train=0.006628 val=0.006642 valPSNR=21.777dB lr=1.75e-06 time=8m 23.6s (179 img/s) cpu=16% mps=2.33GB
+  epoch 20 step  100/703 loss=0.006647 lr=1.00e-06
+  epoch 20 step  200/703 loss=0.006640 lr=1.00e-06
+  epoch 20 step  300/703 loss=0.006628 lr=1.00e-06
+  epoch 20 step  400/703 loss=0.006613 lr=1.00e-06
+  epoch 20 step  500/703 loss=0.006635 lr=1.00e-06
+  epoch 20 step  600/703 loss=0.006639 lr=1.00e-06
+  epoch 20 step  700/703 loss=0.006627 lr=1.00e-06
+  epoch 20 step  703/703 loss=0.006626 lr=1.00e-06
+[train] new best epoch 20: val=0.006640 PSNR=21.778 dB -> best_model.pt
+[epoch 20/20] train=0.006626 val=0.006640 valPSNR=21.778dB lr=1.00e-06 time=8m 24.2s (179 img/s) cpu=16% mps=2.33GB
+[train] done in 2h 17m 7s; best epoch=20 val_loss=0.006640 PSNR=21.778 dB
+[train] best checkpoint: /Users/qiaoshengqiang/Documents/默认项目/transformer-image-sr/checkpoints/best_model.pt (18.4 MB)

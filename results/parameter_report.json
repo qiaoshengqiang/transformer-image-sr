@@ -1,0 +1,84 @@
+{
+  "created_at_utc": "2026-12-04T13:40:22.906720+00:00",
+  "model_config": {
+    "lr_size": 32,
+    "hr_size": 64,
+    "patch_size": 4,
+    "dim": 256,
+    "depth": 6,
+    "heads": 4,
+    "ffn_dim": 1024,
+    "dropout": 0.0,
+    "channels": 3,
+    "position_embedding": "learnable 2D 8x8 grid",
+    "activation": "gelu",
+    "normalization": "pre-LayerNorm",
+    "output_activation": "sigmoid"
+  },
+  "target_parameters": 5000000,
+  "total_parameters": 4817344,
+  "deviation_from_target": -182656,
+  "deviation_percent": -3.6531199999999986,
+  "breakdown": {
+    "patch_embedding": 12544,
+    "position_embedding": 16384,
+    "transformer_blocks": 4738560,
+    "final_layer_norm": 512,
+    "output_projection": 49344,
+    "total": 4817344
+  },
+  "per_layer": [
+    {
+      "layer": 1,
+      "attention_qkv": 197376,
+      "attention_proj": 65792,
+      "mlp": 525568,
+      "layer_norms": 1024,
+      "total": 789760
+    },
+    {
+      "layer": 2,
+      "attention_qkv": 197376,
+      "attention_proj": 65792,
+      "mlp": 525568,
+      "layer_norms": 1024,
+      "total": 789760
+    },
+    {
+      "layer": 3,
+      "attention_qkv": 197376,
+      "attention_proj": 65792,
+      "mlp": 525568,
+      "layer_norms": 1024,
+      "total": 789760
+    },
+    {
+      "layer": 4,
+      "attention_qkv": 197376,
+      "attention_proj": 65792,
+      "mlp": 525568,
+      "layer_norms": 1024,
+      "total": 789760
+    },
+    {
+      "layer": 5,
+      "attention_qkv": 197376,
+      "attention_proj": 65792,
+      "mlp": 525568,
+      "layer_norms": 1024,
+      "total": 789760
+    },
+    {
+      "layer": 6,
+      "attention_qkv": 197376,
+      "attention_proj": 65792,
+      "mlp": 525568,
+      "layer_norms": 1024,
+      "total": 789760
+    }
+  ],
+  "state_dict_bytes": 19295478,
+  "state_dict_size_human": "18.4 MB",
+  "torch_version": "2.14.1",
+  "notes": "Parameter count is computed programmatically with sum(p.numel() for p in model.parameters() if p.requires_grad). The architecture follows the reference configuration (dim=256, depth=6, heads=4, ffn=1024); the resulting 4.82M parameters is within 4% of the 5M target, so no width/depth tweak was needed."
+}

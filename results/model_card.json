@@ -1,0 +1,52 @@
+{
+  "name": "PatchTransformer-SR 32->64 (lightweight)",
+  "version": "stage2-v1",
+  "architecture": "patch embedding -> learnable 2D position -> 6-layer pre-LN transformer encoder -> linear patch head -> sigmoid",
+  "input": "32x32 RGB, [0,1], 64 tokens of 4x4 patches (48-D)",
+  "output": "64x64 RGB, [0,1], 64 tokens of 8x8 patches (192-D), one-shot prediction",
+  "parameters": 4817344,
+  "checkpoint": {
+    "path": "checkpoints/best_model.pt",
+    "file_size_bytes": 19302006,
+    "file_size_human": "18.4 MB",
+    "sha256": "e3786397312e6b309e4a28b5950d20ff22d8ac8e8fefbe9255e2b2ada5c0e254",
+    "epoch": 20,
+    "best_epoch": 20,
+    "best_val_loss": 0.006639954648911953,
+    "param_count": 4817344
+  },
+  "training_data": "Tiny ImageNet, 90k train / 10k val (from official train), 10k official valid test",
+  "metrics": {
+    "test_model": {
+      "mae": 0.04989410512197216,
+      "mse": 0.006578285212010261,
+      "psnr": 22.926922372314387,
+      "psnr_global": 21.818873009176713,
+      "ssim": 0.7509295799860439
+    },
+    "test_bicubic": {
+      "mae": 0.05120768317498503,
+      "mse": 0.006904431095016836,
+      "psnr": 22.732101664702355,
+      "psnr_global": 21.60872100209702,
+      "ssim": 0.7376916815992841
+    },
+    "win_rate_psnr": 0.8276,
+    "win_rate_ssim": 0.8438
+  },
+  "timing": {
+    "single_image_ms": 1.0646581649780273,
+    "batched_ms_per_image": 0.5360230445861816,
+    "batched_images_per_second": 1865.5914332414868,
+    "evaluation_wall_seconds": 22.36837887763977,
+    "batch_size": 256,
+    "device": "mps"
+  },
+  "limitations": [
+    "Trained only on 64x64 Tiny ImageNet photographs; domain shift on faces, text, screenshots and large images is untested.",
+    "Supervision is pixel MSE; no perceptual/adversarial loss, so output tends to be smooth.",
+    "The model is a pure patch transformer without convolution or residual-to-bicubic skip connections.",
+    "64x64 is a low resolution; conclusions may not transfer to 2x/4x SR at 256px+."
+  ],
+  "license_note": "Research/educational use only; Tiny ImageNet is derived from ImageNet and is not cleared for commercial use."
+}

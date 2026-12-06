@@ -1,0 +1,9 @@
+.DS_Store
+__pycache__/
+*.pyc
+
+# Large / regenerable artifacts (see README for download + generation commands)
+data/raw/
+data/paired_tinyimagenet_32to64.npz
+results/test_predictions.npz
+checkpoints/last_model.pt

@@ -1,0 +1,133 @@
+{
+  "dataset": "Tiny ImageNet",
+  "purpose": "paired 32x32 RGB input -> native 64x64 RGB target for transformer SR",
+  "source": {
+    "name": "Tiny ImageNet (cs231n version, derived from ImageNet-1k)",
+    "dataset_url": "https://huggingface.co/datasets/zh-plus/tiny-imagenet",
+    "mirror_used": "https://hf-mirror.com/datasets/zh-plus/tiny-imagenet",
+    "original_homepage": "https://cs231n.stanford.edu/tiny-imagenet-200.zip",
+    "native_resolution": "64x64 RGB JPEG",
+    "counts": {
+      "train": 100000,
+      "valid": 10000,
+      "classes": 200
+    },
+    "license_note": "Tiny ImageNet images are derived from ImageNet. ImageNet terms permit research and non-commercial use; review the ImageNet license before any commercial deployment. This project uses the data for research only.",
+    "citation": "Le, Y. and Yang, X. Tiny ImageNet Visual Recognition Challenge; Deng, J. et al. ImageNet: A Large-Scale Hierarchical Image Database, CVPR 2009.",
+    "why_not_cifar10": "CIFAR-10 images are natively 32x32. Using them for a 32->64 task would require inventing 64x64 'ground truth' by upsampling, which is not a real high-resolution label. The stage-1 CIFAR-10 data was inspected and rejected for this reason; Tiny ImageNet supplies native 64x64 photographs.",
+    "files": {
+      "train-00000-of-00001-1359597a978bc4fa.parquet": {
+        "size_bytes": 146480414,
+        "sha256": "220fde5ae5e6ad267b513b5cb1442aa97d69bf535da8f4d16910c59a70388cd3",
+        "split": "official train"
+      },
+      "valid-00000-of-00001-70d52db3c749a935.parquet": {
+        "size_bytes": 14587497,
+        "sha256": "fc85b521b6ee9506df978a65ba46cf869133ae27a3f63e029ffabd78ce268640",
+        "split": "official valid"
+      }
+    },
+    "decode_info": {
+      "train": {
+        "rows": 100000,
+        "resized_to_hr_size": 0,
+        "image_column": "image"
+      },
+      "valid": {
+        "rows": 10000,
+        "resized_to_hr_size": 0,
+        "image_column": "image"
+      }
+    }
+  },
+  "generated_at_utc": "2026-12-04T13:39:53.385679+00:00",
+  "seed": 42,
+  "split_policy": "Permutation of the 100,000 official train images with numpy default_rng(seed=42): first 90,000 -> train, last 10,000 -> val. The official 10,000-image valid split is used unchanged as test. Splits are assigned before downsampling, so no original image crosses splits.",
+  "downsample": {
+    "method": "area interpolation (exact 2x2 block mean, rounded to uint8)",
+    "input_size": 64,
+    "output_size": 32,
+    "factor": 2,
+    "pil_box_max_abs_diff_on_100_test_images": 1
+  },
+  "normalization": "uint8 pixels are divided by 255 at training/evaluation/inference",
+  "npz": {
+    "path": "data/paired_tinyimagenet_32to64.npz",
+    "size_bytes": 1695873820,
+    "sha256": "4f66259bed6b0581718c202fc4b2cb6d0a361f158acf61de7e84e4931a77fb85",
+    "keys": {
+      "X_{split}": "uint8 (N, 3072), 32x32 RGB row-major input",
+      "Y_{split}": "uint8 (N, 12288), 64x64 RGB row-major target",
+      "label_{split}": "uint8 (N,), Tiny ImageNet class id 0..199",
+      "source_index_{split}": "int64 (N,), row in the original split",
+      "source_id_{split}": "str (N,), stable id such as train:000123 / valid:000045"
+    }
+  },
+  "splits": [
+    {
+      "num_images": 90000,
+      "shape": [
+        64,
+        64,
+        3
+      ],
+      "num_classes": 200,
+      "min_class_count": 433,
+      "max_class_count": 466,
+      "source": "official train",
+      "input_shape": [
+        32,
+        32,
+        3
+      ],
+      "input_dim": 3072,
+      "target_dim": 12288
+    },
+    {
+      "num_images": 10000,
+      "shape": [
+        64,
+        64,
+        3
+      ],
+      "num_classes": 200,
+      "min_class_count": 34,
+      "max_class_count": 67,
+      "source": "official train",
+      "input_shape": [
+        32,
+        32,
+        3
+      ],
+      "input_dim": 3072,
+      "target_dim": 12288
+    },
+    {
+      "num_images": 10000,
+      "shape": [
+        64,
+        64,
+        3
+      ],
+      "num_classes": 200,
+      "min_class_count": 50,
+      "max_class_count": 50,
+      "source": "official valid",
+      "input_shape": [
+        32,
+        32,
+        3
+      ],
+      "input_dim": 3072,
+      "target_dim": 12288
+    }
+  ],
+  "checks": {
+    "train_val_disjoint": true,
+    "lr_equals_exact_area_downsample": true,
+    "dtype_uint8": true,
+    "test_from_official_valid": true,
+    "all_images_native_64x64": true
+  },
+  "preview_figure": "results/figures/data_pairs.png"
+}
